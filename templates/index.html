@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Figma → Mindmap Converter</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+        .container { background: #f9f9f9; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #222; }
+        label { display: block; margin: 1.2rem 0 0.4rem; font-weight: 600; }
+        input[type="text"] { width: 100%; padding: 0.7rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+        button { margin-top: 1.5rem; padding: 0.9rem 1.8rem; background: #0066cc; color: white; border: none; border-radius: 6px; font-size: 1.1rem; cursor: pointer; }
+        button:hover { background: #0055aa; }
+        .success { color: #006600; background: #e6ffe6; padding: 1rem; border-radius: 8px; margin: 1.5rem 0; }
+        .error   { color: #990000; background: #ffe6e6; padding: 1rem; border-radius: 8px; margin: 1.5rem 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Figma → Mindmap Generator</h1>
+
+        <form method="POST">
+            <label for="folder_name">Folder Name (where results will be saved):</label>
+            <input type="text" id="folder_name" name="folder_name" placeholder="MyProject_2025" required value="GlobalCensus"/>
+
+            <label for="file_key">Figma File Key:</label>
+            <input type="text" id="file_key" name="file_key" placeholder="abc123xyz...very-long-key..." required/>
+
+            <button type="submit">Start Processing →</button>
+        </form>
+
+        {% if result_message %}
+            <div class="success">
+                {{ result_message | safe }}
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

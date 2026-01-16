@@ -1,0 +1,6 @@
+flask==3.0.*
+python-dotenv
+aiohttp               # most likely used in your async functions
+requests
+pillow                # if you're doing image compression
+# add any other packages your original code needs
